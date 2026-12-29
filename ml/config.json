@@ -1,0 +1,45 @@
+{
+  "dataset": {
+    "name": "PolyAI/banking77",
+    "split": "train",
+    "text_column": "text",
+    "texts_file": "banking77.jsonl"
+  },
+  "split": {
+    "test_size": 0.2,
+    "random_seed": 42
+  },
+  "cross_validation": {
+    "folds": 5,
+    "scoring": "f1_macro",
+    "n_jobs": 4
+  },
+  "tfidf": {
+    "max_features": 2000,
+    "ngram_range": [1,2],
+    "min_df": 1,
+    "max_df": 1,
+    "sublinear_tf": true,
+    "stop_words": "english",
+    "char_ngrams": true,
+    "char_ngram_range": [2, 4],
+    "char_max_features": 3000
+  },
+  "models": {
+    "dummy_baseline": {
+      "strategy": "stratified"
+    },
+    "logistic_regression": {
+      "alpha": [0.01, 0.05, 0.1],
+      "max_iter": [100],
+      "class_weight": ["balanced"]
+    },
+    "random_forest": {
+      "n_estimators": [200],
+      "max_depth": [30,40,50],
+      "min_samples_leaf": [1],
+      "class_weight": ["balanced_subsample"],
+      "n_jobs": [1]
+    }
+  }
+}
