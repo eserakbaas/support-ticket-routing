@@ -1,0 +1,8 @@
+services:
+  api:
+    build: ./ml
+    container_name: destek-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./ml/artifacts:/app/artifacts
